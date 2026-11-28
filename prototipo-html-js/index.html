@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F16 HOUSE BARBER — Macas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="pole" aria-hidden="true"></div>
+  <div class="proto" role="region" aria-label="Controles del prototipo">
+    <strong>Prototipo para revisar</strong>
+    <label for="rol">Ver como
+      <select id="rol">
+        <option value="visitante">Cliente sin cuenta</option>
+        <option value="cliente">Cliente con cuenta</option>
+        <option value="admin">Dueño de la barbería</option>
+      </select>
+    </label>
+    <a class="btn small red" href="#encuesta">Responder la encuesta</a>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="#inicio" id="brand"></a>
+    <nav class="main" id="nav" aria-label="Principal"></nav>
+    <span class="who" id="who"></span>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer>
+    Prototipo del proyecto universitario (UPS) — F16 HOUSE BARBER. Los datos de prueba y teléfonos de clientes son ficticios.
+  </footer>
+
+  <details class="opinion" id="opinion">
+    <summary>¿Qué cambiarías en esta pantalla? <span id="opPant"></span></summary>
+    <label class="hint" for="opTexto" style="color:#c9c6bd">Escribe lo que quitarías, agregarías o cambiarías. Se guarda solo.</label>
+    <textarea id="opTexto"></textarea>
+    <div class="row2">
+      <span class="hint" style="color:#c9c6bd">Al final, en la encuesta, envías todo junto.</span>
+      <a class="btn small light" href="#encuesta">Ir a la encuesta</a>
+    </div>
+  </details>
+
+  <dialog id="dlg">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgBody"></p>
+    <div class="dlg-actions">
+      <button class="btn sec" id="dlgNo" type="button">Volver</button>
+      <button class="btn red" id="dlgSi" type="button">Confirmar</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
