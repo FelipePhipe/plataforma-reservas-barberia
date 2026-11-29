@@ -104,7 +104,18 @@ export class ReservasService {
       map((docs) => docs.map((d) => this.aReserva(d)).sort((a, b) => a.inicio.getTime() - b.inicio.getTime())),
     );
   }
-
+  
+  
+    atendidasEntre(desde: Date, hasta: Date): Observable<Reserva[]> {
+    const q = query(
+      this.reservasRef,
+      where('inicio', '>=', Timestamp.fromDate(desde)),
+      where('inicio', '<', Timestamp.fromDate(hasta)),
+    );
+    return collectionData(q, { idField: 'id' }).pipe(
+      map((docs) => docs.map((d) => this.aReserva(d)).filter((r) => r.estado === 'ATENDIDA')),
+    );
+  }
   async confirmadasFuturas(barberoId: string): Promise<Reserva[]> {
     const q = query(this.reservasRef, where('inicio', '>=', Timestamp.fromDate(new Date())));
     const snapshot = await getDocs(q);

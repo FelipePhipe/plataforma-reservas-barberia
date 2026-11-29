@@ -1,0 +1,53 @@
+<section class="caja">
+  <h1>Caja</h1>
+  <p class="ayuda">Suma de los turnos marcados como <strong>Atendido</strong>. Pagos en efectivo o transferencia, al terminar.</p>
+
+  @if (mensajeError()) {
+    <p class="aviso error" role="alert">{{ mensajeError() }}</p>
+  }
+
+  <div class="totales" role="group" aria-label="Elegir periodo">
+    @for (op of opciones; track op.valor) {
+      <button type="button" class="total" [class.activo]="periodo() === op.valor"
+        [attr.aria-pressed]="periodo() === op.valor" (click)="periodo.set(op.valor)">
+        <span>{{ op.texto }}</span>
+        <strong>${{ total(op.valor).toFixed(2) }}</strong>
+        <small>{{ cantidad(op.valor) }} turno(s)</small>
+      </button>
+    }
+  </div>
+
+  @if (cargando()) {
+    <p class="estado-vacio">Cargando...</p>
+  } @else if (delPeriodo().length === 0) {
+    <p class="estado-vacio">Todavía no hay turnos atendidos en este periodo.</p>
+  } @else {
+    <div class="detalle">
+      <section class="card" aria-labelledby="titulo-servicios">
+        <h2 id="titulo-servicios">Por servicio</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Servicio</th><th scope="col">Veces</th><th scope="col">Total</th></tr>
+          </thead>
+          <tbody>
+            @for (g of porServicio(); track g.nombre) {
+              <tr><td>{{ g.nombre }}</td><td>{{ g.cantidad }}</td><td>${{ g.total.toFixed(2) }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" aria-labelledby="titulo-turnos">
+        <h2 id="titulo-turnos">Turnos atendidos</h2>
+        <ul class="lista">
+          @for (r of delPeriodo(); track r.id) {
+            <li>
+              <span>{{ textoFechaHora(r.inicio) }} · {{ r.clienteNombre }}</span>
+              <span>{{ r.servicioNombre }} · <strong>${{ r.precio.toFixed(2) }}</strong></span>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  }
+</section>

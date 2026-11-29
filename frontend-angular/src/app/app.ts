@@ -24,6 +24,7 @@ import { NEGOCIO } from './negocio.config';
         }
         @if (authService.usuarioActual()?.rol === 'admin') {
           <a routerLink="/admin/agenda" routerLinkActive="activo">Agenda</a>
+          <a routerLink="/admin/caja" routerLinkActive="activo">Caja</a>
           <a routerLink="/admin/bloqueos" routerLinkActive="activo">Bloqueos</a>
           <a routerLink="/admin/horario" routerLinkActive="activo">Horario</a>
           <a routerLink="/admin/servicios" routerLinkActive="activo">Catálogo</a>
