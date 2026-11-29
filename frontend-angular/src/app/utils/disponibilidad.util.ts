@@ -110,6 +110,20 @@ export function puedeCancelar(estado: string, inicio: Date, esAdmin: boolean, ah
   return esAdmin || inicio.getTime() - ahora.getTime() > CANCELAR_HASTA_MIN * 60_000;
 }
 
+
+export function periodosCaja(ahora = new Date()) {
+  const hoy = claveDia(ahora);
+  const lunes = sumarDias(hoy, -((diaSemana(hoy) + 6) % 7));
+  const primeroMes = hoy.slice(0, 8) + '01';
+  const [anio, mes] = hoy.split('-').map(Number);
+  const primeroSiguiente = mes === 12 ? `${anio + 1}-01-01` : `${anio}-${String(mes + 1).padStart(2, '0')}-01`;
+  return {
+    hoy: { inicio: fechaGye(hoy), fin: fechaGye(sumarDias(hoy, 1)) },
+    semana: { inicio: fechaGye(lunes), fin: fechaGye(sumarDias(lunes, 7)) },
+    mes: { inicio: fechaGye(primeroMes), fin: fechaGye(primeroSiguiente) },
+  };
+}
+
 export const puedeMarcarAtendida = (estado: string, fin: Date, ahora = new Date()) => estado === 'CONFIRMADA' && fin <= ahora;
 
 

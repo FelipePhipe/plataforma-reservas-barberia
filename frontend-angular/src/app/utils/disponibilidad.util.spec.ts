@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   diasReservables, fechaGye, horaTexto, horariosDelDia,
-  validarReserva, puedeCancelar, puedeMarcarAtendida, sumarDias, turnosFueraDeHorario, Franja,
+  validarReserva, puedeCancelar, puedeMarcarAtendida, sumarDias, turnosFueraDeHorario, periodosCaja, claveDia, Franja,
 } from './disponibilidad.util';
 
 
@@ -71,5 +71,14 @@ describe('Reglas de disponibilidad de F16 HOUSE BARBER', () => {
     const hasta20 = franjas.map((f) => (f.dia === 3 ? { ...f, fin: '20:00' } : f));
     expect(turnosFueraDeHorario([turno, reservaExistente], hasta20)).toEqual([turno]);
     expect(turnosFueraDeHorario([turno], franjas)).toEqual([]);
+  });
+
+  it('la caja agrupa por hoy, semana (lunes a domingo) y mes', () => {
+    const p = periodosCaja(ahora); // martes 1 de diciembre de 2026, 10:00 en Guayaquil
+    expect(claveDia(p.hoy.inicio)).toBe('2026-12-01');
+    expect(claveDia(p.semana.inicio)).toBe('2026-11-30'); // lunes
+    expect(claveDia(p.semana.fin)).toBe('2026-12-07');
+    expect(claveDia(p.mes.inicio)).toBe('2026-12-01');
+    expect(claveDia(p.mes.fin)).toBe('2027-01-01');
   });
 });
