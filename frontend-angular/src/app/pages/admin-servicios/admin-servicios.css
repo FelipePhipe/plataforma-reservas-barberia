@@ -1,0 +1,25 @@
+.header-admin { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.btn-semilla { background: #1f4e9c; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.layout-admin { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 850px) { .layout-admin { grid-template-columns: 1fr; } }
+.card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; background: #fff; }
+.campo { display: flex; flex-direction: column; margin-bottom: 12px; min-width: 0; }
+.campo label { font-weight: 600; font-size: 0.88rem; margin-bottom: 4px; }
+.campo input, .campo select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; }
+.campo input.invalido { border-color: #c8102e; }
+.error-campo { color: #b91c1c; font-size: 0.82rem; margin-top: 4px; }
+.doble { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acciones { display: flex; gap: 8px; }
+.btn-primario { flex: 1; background: #151515; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+.btn-primario:disabled { opacity: 0.6; }
+.btn-sec { background: #64748b; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer; }
+.alerta { background: #f1f5f9; border-left: 4px solid #1f4e9c; padding: 10px; margin-bottom: 12px; font-size: 0.88rem; }
+.alerta.error { background: #fee2e2; border-left-color: #c8102e; color: #991b1b; }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; }
+.estado-pill { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.estado-pill.oculto { background: #f1f5f9; color: #64748b; }
+.btns { display: flex; gap: 6px; }
+.btn-sm { padding: 5px 10px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.82rem; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #1f4e9c; outline-offset: 2px; }
