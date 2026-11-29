@@ -1,0 +1,35 @@
+.bloqueos { max-width: 960px; margin: 0 auto; }
+.ayuda { color: var(--texto-suave); margin: -6px 0 18px; }
+.layout { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 850px) { .layout { grid-template-columns: 1fr; } }
+.card { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px; }
+.card h2 { margin-top: 0; font-size: 1.2rem; }
+
+.tipo { border: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 14px; }
+.tipo legend { font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; padding: 0; }
+.tipo label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.tipo input { accent-color: var(--dorado); }
+.campo { display: flex; flex-direction: column; margin-bottom: 12px; min-width: 0; }
+.campo label { font-weight: 600; font-size: 0.88rem; margin-bottom: 4px; }
+.campo input { width: 100%; padding: 8px 10px; border: 1.5px solid var(--borde); border-radius: 6px; color-scheme: dark; }
+.campo input.invalido { border-color: var(--error); }
+.error-campo { color: var(--error); font-size: 0.82rem; margin-top: 4px; }
+.doble { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--borde); border-left: 4px solid var(--error); border-radius: var(--radio); background: var(--superficie-2); }
+.datos { display: flex; flex-direction: column; }
+.datos strong { text-transform: capitalize; }
+.datos span { color: var(--texto-suave); font-size: 0.9rem; }
+.confirmar { display: flex; gap: 8px; }
+
+.btn-principal, .btn-secundario, .btn-peligro { padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+.btn-principal { width: 100%; background: var(--dorado); color: var(--negro); border: none; }
+.btn-principal:disabled, .btn-peligro:disabled { opacity: 0.6; }
+.btn-secundario { background: transparent; border: 1.5px solid var(--borde); }
+.btn-secundario:hover { border-color: var(--dorado); }
+.btn-peligro { background: var(--error); color: var(--negro); border: none; }
+.aviso { padding: 10px 12px; border-radius: 8px; }
+.aviso.exito { background: rgba(95, 208, 143, .12); color: var(--exito); }
+.aviso.error { background: rgba(255, 107, 107, .12); color: var(--error); }
+.estado-vacio { padding: 20px; text-align: center; color: var(--texto-suave); border: 1.5px dashed var(--borde); border-radius: var(--radio); }
