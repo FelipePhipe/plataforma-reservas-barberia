@@ -1,18 +1,17 @@
-
+/* ===== Paleta del prototipo validado por el dueño (fondo oscuro, dorado y plata) ===== */
 :root {
-  --negro: #111111;
-  --negro-suave: #1c1c1c;
-  --dorado: #c9a227;          
+  --fondo: #0e0e10;
+  --superficie: #17171b;
+  --superficie-2: #1f1f24;
+  --borde: #2c2c33;
+  --texto: #f2efe8;
+  --texto-suave: #a9a6a0;
+  --dorado: #d4af37;
   --dorado-claro: #e6c766;
-  --dorado-oscuro: #8a6d12;  
-  --plata: #c0c4c8;
-  --fondo: #f6f4ef;
-  --blanco: #ffffff;
-  --texto: #1a1a1a;
-  --texto-suave: #555555;
-  --borde: #dcd8cf;
-  --error: #b91c1c;
-  --exito: #166534;
+  --plata: #c9ccd1;
+  --negro: #0e0e10;
+  --error: #ff6b6b;
+  --exito: #5fd08f;
   --radio: 10px;
   --fuente-titulos: 'Saira', system-ui, sans-serif;
   --fuente-texto: 'Inter', system-ui, sans-serif;
@@ -29,11 +28,12 @@ body {
 }
 h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.2; }
 h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 16px; }
-button, input, select, textarea { font: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { background: var(--superficie-2); }
+select option { background: var(--superficie); color: var(--texto); }
+::placeholder { color: var(--texto-suave); opacity: 1; }
 
-
-:focus-visible { outline: 3px solid var(--dorado-oscuro); outline-offset: 2px; }
-
+:focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

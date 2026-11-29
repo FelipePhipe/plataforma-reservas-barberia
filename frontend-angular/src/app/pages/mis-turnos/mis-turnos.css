@@ -1,22 +1,23 @@
 .mis-turnos { max-width: 760px; margin: 0 auto; }
 h2 { font-size: 1.15rem; margin: 24px 0 10px; }
 .lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.tarjeta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--borde); border-left: 4px solid var(--dorado); border-radius: var(--radio); background: var(--blanco); }
-.tarjeta.pasada { background: #faf9f6; border-left-color: var(--borde); }
+.tarjeta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--borde); border-left: 4px solid var(--dorado); border-radius: var(--radio); background: var(--superficie); }
+.tarjeta.pasada { background: transparent; border-left-color: var(--borde); }
 .datos { display: flex; flex-direction: column; gap: 4px; }
-.estado { font-size: 0.8rem; font-weight: 600; width: fit-content; padding: 2px 8px; border-radius: 999px; background: var(--fondo); }
-.estado.confirmada { background: #dcfce7; color: var(--exito); }
-.estado.cancelada { background: #fee2e2; color: #991b1b; }
-.estado.atendida { background: #e8e1cc; color: var(--dorado-oscuro); }
+.estado { font-size: 0.8rem; font-weight: 600; width: fit-content; padding: 2px 8px; border-radius: 999px; background: var(--superficie-2); color: var(--texto-suave); }
+.estado.confirmada { background: rgba(95, 208, 143, .15); color: var(--exito); }
+.estado.cancelada { background: rgba(255, 107, 107, .15); color: var(--error); }
+.estado.atendida { background: rgba(212, 175, 55, .15); color: var(--dorado); }
 .confirmar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .btn-principal, .btn-secundario, .btn-peligro { padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
-.btn-principal { background: var(--negro); color: var(--dorado); border: none; display: inline-block; }
-.btn-secundario { background: var(--blanco); color: var(--negro); border: 1.5px solid var(--negro); }
-.btn-peligro { background: var(--error); color: var(--blanco); border: none; }
+.btn-principal { background: var(--dorado); color: var(--negro); border: none; display: inline-block; }
+.btn-secundario { background: transparent; color: var(--texto); border: 1.5px solid var(--borde); }
+.btn-secundario:hover { border-color: var(--dorado); }
+.btn-peligro { background: var(--error); color: var(--negro); border: none; }
 .btn-peligro:disabled { opacity: 0.6; }
 .aviso { padding: 10px 12px; border-radius: 8px; }
-.aviso.exito { background: #dcfce7; color: var(--exito); }
-.aviso.error { background: #fee2e2; color: #991b1b; }
+.aviso.exito { background: rgba(95, 208, 143, .12); color: var(--exito); }
+.aviso.error { background: rgba(255, 107, 107, .12); color: var(--error); }
 .nota { color: var(--texto-suave); font-size: 0.9rem; }
 .vacio { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; border: 1.5px dashed var(--borde); border-radius: var(--radio); }
 .vacio p { margin: 0; }
