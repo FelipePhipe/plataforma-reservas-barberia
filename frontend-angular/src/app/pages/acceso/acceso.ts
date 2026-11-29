@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -48,18 +48,7 @@ import { AuthService } from '../../services/auth.service';
       </form>
     </div>
   `,
-  styles: [`
-    .auth-box { max-width: 420px; margin: 20px auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
-    .tabs button { padding: 10px; border: 1.5px solid #e2e8f0; background: #f8fafc; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .tabs button.activo { background: #151515; color: #fff; border-color: #151515; }
-    .campo { display: flex; flex-direction: column; margin-bottom: 14px; }
-    .campo label { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
-    .campo input { padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
-    .btn-submit { width: 100%; padding: 12px; background: #c8102e; color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-top: 6px; }
-    .btn-submit:disabled { opacity: 0.6; }
-    .alerta-error { background: #fee2e2; color: #991b1b; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; }
-  `]
+  styleUrl: './acceso.css',
 })
 export class AccesoComponent {
   modo = signal<'login' | 'registro'>('login');
@@ -71,7 +60,7 @@ export class AccesoComponent {
   email = '';
   password = '';
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router, private route: ActivatedRoute) {}
 
   cambiarModo(nuevo: 'login' | 'registro'): void {
     this.modo.set(nuevo);
@@ -104,15 +93,21 @@ export class AccesoComponent {
     try {
       if (this.modo() === 'registro') {
         await this.authService.registrarCliente(this.nombre, this.telefono, this.email, this.password);
-        this.router.navigate(['/servicios']);
+        this.irDespuesDeIngresar('/servicios');
       } else {
         const perfil = await this.authService.iniciarSesion(this.email, this.password);
-        this.router.navigate([perfil?.rol === 'admin' ? '/admin/servicios' : '/servicios']);
+        this.irDespuesDeIngresar(perfil?.rol === 'admin' ? '/admin/servicios' : '/servicios');
       }
     } catch (err: any) {
       this.errorMsg.set('Credenciales incorrectas o correo ya registrado.');
     } finally {
       this.cargando.set(false);
     }
+  }
+
+  private irDespuesDeIngresar(rutaPorDefecto: string): void {
+    const volver = this.route.snapshot.queryParamMap.get('volver');
+    const esRutaInterna = !!volver && volver.startsWith('/') && !volver.startsWith('//');
+    this.router.navigateByUrl(esRutaInterna ? volver! : rutaPorDefecto);
   }
 }
