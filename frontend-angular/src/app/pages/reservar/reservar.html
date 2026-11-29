@@ -1,0 +1,129 @@
+<section class="reservar" aria-labelledby="titulo-reservar">
+  <h1 id="titulo-reservar">Reservar turno</h1>
+
+  @if (cargando()) {
+    <p class="estado" role="status">Cargando servicios…</p>
+  } @else if (reservaCreada()) {
+    
+    <div class="exito" role="status" aria-live="polite">
+      <h2>¡Turno confirmado!</h2>
+      <p>
+        <strong>{{ servicioSel()?.nombre }}</strong> con {{ barberoSel()?.nombre }}<br />
+        {{ textoDiaLargo(diaSel()!) }}, de {{ textoHora(horaSel()!) }} a {{ textoFin() }}
+      </p>
+      <p class="nota">Pagas en el local, en efectivo o por transferencia. Puedes cancelar hasta 1 hora antes.</p>
+      <div class="acciones">
+        <a class="btn btn-principal" routerLink="/mis-turnos">Ver mis turnos</a>
+        <button type="button" class="btn btn-secundario" (click)="nuevaReserva()">Reservar otro turno</button>
+      </div>
+    </div>
+  } @else {
+    @if (mensajeError()) {
+      <p class="alerta-error" role="alert">{{ mensajeError() }}</p>
+    }
+
+    
+    <fieldset class="paso">
+      <legend><span class="numero">1</span> Elige el servicio</legend>
+      @if (servicios().length === 0) {
+        <p class="estado">No hay servicios disponibles por ahora.</p>
+      } @else {
+        <div class="opciones opciones-servicio">
+          @for (s of servicios(); track s.id) {
+            <button type="button" class="opcion" [class.seleccionada]="servicioSel()?.id === s.id"
+              [attr.aria-pressed]="servicioSel()?.id === s.id" (click)="elegirServicio(s)">
+              <span class="opcion-titulo">{{ s.nombre }}</span>
+              <span class="opcion-detalle">{{ s.duracionMin }} min · {{ textoPrecio(s) }}</span>
+            </button>
+          }
+        </div>
+      }
+    </fieldset>
+
+    
+    @if (servicioSel()) {
+      <fieldset class="paso">
+        <legend><span class="numero">2</span> Elige el barbero</legend>
+        @if (barberosDisponibles().length === 0) {
+          <p class="estado">Por ahora ningún barbero realiza este servicio.</p>
+        } @else if (barberosDisponibles().length === 1) {
+          <p class="info">Te atiende <strong>{{ barberosDisponibles()[0].nombre }}</strong>.</p>
+        } @else {
+          <div class="opciones">
+            @for (b of barberosDisponibles(); track b.id) {
+              <button type="button" class="opcion" [class.seleccionada]="barberoSel()?.id === b.id"
+                [attr.aria-pressed]="barberoSel()?.id === b.id" (click)="elegirBarbero(b)">
+                <span class="opcion-titulo">{{ b.nombre }}</span>
+                <span class="opcion-detalle">{{ b.rol }}</span>
+              </button>
+            }
+          </div>
+        }
+      </fieldset>
+    }
+
+    
+    @if (barberoSel()) {
+      <fieldset class="paso">
+        <legend><span class="numero">3</span> Elige el día</legend>
+        <p class="ayuda">Se reserva desde mañana y hasta 14 días adelante.</p>
+        <div class="opciones opciones-dia">
+          @for (d of dias; track d) {
+            <button type="button" class="opcion opcion-dia" [class.seleccionada]="diaSel() === d"
+              [attr.aria-pressed]="diaSel() === d" (click)="elegirDia(d)">
+              {{ textoDia(d) }}
+            </button>
+          }
+        </div>
+      </fieldset>
+    }
+
+    
+    @if (diaSel()) {
+      <fieldset class="paso">
+        <legend><span class="numero">4</span> Elige la hora</legend>
+        @if (cargandoHorarios()) {
+          <p class="estado" role="status">Buscando horarios libres…</p>
+        } @else if (horarios().length === 0) {
+          <p class="estado">Ese día el local no atiende. Elige otro día.</p>
+        } @else {
+          <p class="ayuda">Las horas tachadas ya están ocupadas.</p>
+          @for (g of grupos(); track g.nombre) {
+            <h3 class="grupo">{{ g.nombre }}</h3>
+            <div class="opciones opciones-hora">
+              @for (h of g.horas; track h.inicio.getTime()) {
+                <button type="button" class="opcion opcion-hora"
+                  [class.seleccionada]="horaSel()?.getTime() === h.inicio.getTime()"
+                  [class.ocupada]="!h.libre" [disabled]="!h.libre"
+                  [attr.aria-pressed]="horaSel()?.getTime() === h.inicio.getTime()"
+                  [attr.aria-label]="textoHora(h.inicio) + (h.libre ? '' : ', ocupado')"
+                  (click)="elegirHora(h)">
+                  {{ textoHora(h.inicio) }}
+                </button>
+              }
+            </div>
+          }
+        }
+      </fieldset>
+    }
+
+    
+    @if (puedeConfirmar()) {
+      <section class="resumen" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen"><span class="numero">5</span> Confirma tu turno</h2>
+        <dl>
+          <dt>Servicio</dt><dd>{{ servicioSel()?.nombre }} ({{ textoPrecio(servicioSel()!) }})</dd>
+          <dt>Barbero</dt><dd>{{ barberoSel()?.nombre }}</dd>
+          <dt>Día</dt><dd>{{ textoDiaLargo(diaSel()!) }}</dd>
+          <dt>Hora</dt><dd>{{ textoHora(horaSel()!) }} a {{ textoFin() }}</dd>
+        </dl>
+        @if (!authService.usuarioActual()) {
+          <p class="info">Para confirmar debes ingresar o crear tu cuenta. Tu elección se guardará.</p>
+        }
+        <button type="button" class="btn btn-principal" [disabled]="guardando()" (click)="confirmar()">
+          {{ guardando() ? 'Confirmando…' : authService.usuarioActual() ? 'Confirmar turno' : 'Ingresar para confirmar' }}
+        </button>
+      </section>
+    }
+  }
+</section>

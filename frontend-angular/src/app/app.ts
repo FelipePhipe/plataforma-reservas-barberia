@@ -12,6 +12,7 @@ import { AuthService } from './services/auth.service';
       <a class="marca" routerLink="/servicios">F16 HOUSE BARBER</a>
       <nav aria-label="Navegación principal">
         <a routerLink="/servicios" routerLinkActive="activo">Servicios</a>
+        <a routerLink="/reservar" routerLinkActive="activo">Reservar</a>
         @if (authService.usuarioActual()?.rol === 'admin') {
           <a routerLink="/admin/servicios" routerLinkActive="activo">Administrar Servicios</a>
         }

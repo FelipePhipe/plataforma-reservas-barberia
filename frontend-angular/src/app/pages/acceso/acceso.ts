@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -71,7 +71,7 @@ export class AccesoComponent {
   email = '';
   password = '';
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router, private route: ActivatedRoute) {}
 
   cambiarModo(nuevo: 'login' | 'registro'): void {
     this.modo.set(nuevo);
@@ -104,15 +104,22 @@ export class AccesoComponent {
     try {
       if (this.modo() === 'registro') {
         await this.authService.registrarCliente(this.nombre, this.telefono, this.email, this.password);
-        this.router.navigate(['/servicios']);
+        this.irDespuesDeIngresar('/servicios');
       } else {
         const perfil = await this.authService.iniciarSesion(this.email, this.password);
-        this.router.navigate([perfil?.rol === 'admin' ? '/admin/servicios' : '/servicios']);
+        this.irDespuesDeIngresar(perfil?.rol === 'admin' ? '/admin/servicios' : '/servicios');
       }
     } catch (err: any) {
       this.errorMsg.set('Credenciales incorrectas o correo ya registrado.');
     } finally {
       this.cargando.set(false);
     }
+  }
+
+  
+  private irDespuesDeIngresar(rutaPorDefecto: string): void {
+    const volver = this.route.snapshot.queryParamMap.get('volver');
+    const esRutaInterna = !!volver && volver.startsWith('/') && !volver.startsWith('//');
+    this.router.navigateByUrl(esRutaInterna ? volver! : rutaPorDefecto);
   }
 }
