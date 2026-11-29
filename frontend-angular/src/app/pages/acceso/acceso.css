@@ -8,3 +8,6 @@
 .btn-submit { width: 100%; padding: 12px; background: #c8102e; color: #fff; border: none; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-top: 6px; }
 .btn-submit:disabled { opacity: 0.6; }
 .alerta-error { background: #fee2e2; color: #991b1b; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; }
+.campo input.invalido { border-color: #c8102e; }
+.error-campo { color: #b91c1c; font-size: 0.85rem; margin-top: 4px; }
+.campo input:focus-visible, .tabs button:focus-visible, .btn-submit:focus-visible { outline: 3px solid #1f4e9c; outline-offset: 2px; }
