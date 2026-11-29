@@ -1,7 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ServicioService } from '../../services/servicio.service';
-import { Servicio } from '../../models/servicio.model';
+import { Servicio, CategoriaServicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
 
 @Component({
   selector: 'app-admin-servicios',
@@ -34,9 +34,9 @@ import { Servicio } from '../../models/servicio.model';
           <div class="campo">
             <label for="sCat">Categoría</label>
             <select id="sCat" name="categoria" [(ngModel)]="categoria">
-              <option value="Cortes">Cortes</option>
-              <option value="Barba">Barba</option>
-              <option value="Extras">Extras</option>
+              @for (cat of categorias; track cat) {
+                <option [value]="cat">{{ cat }}</option>
+              }
             </select>
           </div>
 
@@ -135,7 +135,8 @@ export class AdminServiciosComponent implements OnInit {
   idEditando = signal<string | null>(null);
 
   nombre = '';
-  categoria: 'Cortes' | 'Barba' | 'Extras' = 'Cortes';
+  categorias = CATEGORIAS_SERVICIO;
+  categoria: CategoriaServicio = 'Cortes';
   descripcion = '';
   duracionMin: number | null = 30;
   precio: number | null = 5;
