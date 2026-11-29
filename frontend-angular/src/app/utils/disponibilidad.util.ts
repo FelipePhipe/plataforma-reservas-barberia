@@ -86,6 +86,9 @@ export function validarReserva(p: {
   if (p.ocupadas.some((r) => chocaConReserva(nueva, r))) return 'Ese horario ya está ocupado. Elige otro.';
   return null;
 }
+export function turnosFueraDeHorario<T extends Intervalo>(turnos: T[], franjas: Franja[]): T[] {
+  return turnos.filter((t) => !dentroDeFranja(t, franjas));
+}
 
 export function horariosDelDia(
   clave: string, duracionMin: number, franjas: Franja[], ocupadas: Intervalo[], bloqueos: Intervalo[],

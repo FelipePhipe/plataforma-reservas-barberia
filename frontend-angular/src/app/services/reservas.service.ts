@@ -45,7 +45,6 @@ export class ReservasService {
   }
 
   async crearReserva(servicio: Servicio, barbero: Barbero, inicio: Date, cliente: Usuario): Promise<string> {
-    // 1. Vuelve a validar con datos frescos (alguien pudo tomar la hora mientras el cliente elegía)
     const clave = claveDia(inicio);
     const [ocupadas, bloqueos] = await Promise.all([
       this.ocupacionesDelDia(barbero.id!, clave),
@@ -104,6 +103,14 @@ export class ReservasService {
     return collectionData(q, { idField: 'id' }).pipe(
       map((docs) => docs.map((d) => this.aReserva(d)).sort((a, b) => a.inicio.getTime() - b.inicio.getTime())),
     );
+  }
+
+  async confirmadasFuturas(barberoId: string): Promise<Reserva[]> {
+    const q = query(this.reservasRef, where('inicio', '>=', Timestamp.fromDate(new Date())));
+    const snapshot = await getDocs(q);
+    return snapshot.docs
+      .map((d) => this.aReserva({ ...d.data(), id: d.id }))
+      .filter((r) => r.estado === 'CONFIRMADA' && r.barberoId === barberoId);
   }
 
   async marcarAtendida(reserva: Reserva): Promise<void> {

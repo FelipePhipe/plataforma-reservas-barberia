@@ -1,0 +1,66 @@
+<section class="horario">
+  <h1>Horario de atención</h1>
+  <p class="ayuda">
+    Marca los días que abres y a qué hora. Los clientes solo pueden reservar dentro de este horario.
+    @if (barbero(); as b) { <span>Barbero: <strong>{{ b.nombre }}</strong>.</span> }
+  </p>
+
+  @if (mensajeExito()) {
+    <p class="aviso exito" role="status">{{ mensajeExito() }}</p>
+  }
+  @if (mensajeError()) {
+    <div class="aviso error" role="alert">
+      <p>{{ mensajeError() }}</p>
+      @if (turnosAfectados().length > 0) {
+        <ul>
+          @for (r of turnosAfectados(); track r.id) {
+            <li>{{ textoTurno(r) }}</li>
+          }
+        </ul>
+      }
+    </div>
+  }
+
+  @if (cargando()) {
+    <p class="estado-vacio">Cargando horario...</p>
+  } @else if (!barbero()) {
+    <p class="estado-vacio">No hay barberos registrados.</p>
+  } @else {
+    <form class="card" (ngSubmit)="guardar()" novalidate>
+      <ul class="dias">
+        @for (f of filas; track f.dia) {
+          <li class="fila" [class.cerrado]="!f.abierto">
+            <label class="dia">
+              <input type="checkbox" [name]="'abierto' + f.dia" [(ngModel)]="f.abierto" (change)="limpiarError(f.dia)" />
+              <span>{{ f.nombre }}</span>
+            </label>
+
+            @if (f.abierto) {
+              <div class="horas">
+                <label class="solo-lector" [for]="'ini' + f.dia">Apertura del {{ f.nombre }}</label>
+                <input [id]="'ini' + f.dia" type="time" step="900" [name]="'inicio' + f.dia" [(ngModel)]="f.inicio"
+                  (input)="limpiarError(f.dia)" [class.invalido]="errores()[f.dia]"
+                  [attr.aria-invalid]="!!errores()[f.dia]" [attr.aria-describedby]="'err' + f.dia" />
+                <span aria-hidden="true">a</span>
+                <label class="solo-lector" [for]="'fin' + f.dia">Cierre del {{ f.nombre }}</label>
+                <input [id]="'fin' + f.dia" type="time" step="900" [name]="'fin' + f.dia" [(ngModel)]="f.fin"
+                  (input)="limpiarError(f.dia)" [class.invalido]="errores()[f.dia]"
+                  [attr.aria-invalid]="!!errores()[f.dia]" [attr.aria-describedby]="'err' + f.dia" />
+              </div>
+            } @else {
+              <span class="nota">Cerrado</span>
+            }
+
+            @if (errores()[f.dia]) {
+              <span [id]="'err' + f.dia" class="error-campo">{{ errores()[f.dia] }}</span>
+            }
+          </li>
+        }
+      </ul>
+
+      <button type="submit" class="btn-principal" [disabled]="guardando()">
+        {{ guardando() ? 'Revisando turnos y guardando...' : 'Guardar horario' }}
+      </button>
+    </form>
+  }
+</section>
