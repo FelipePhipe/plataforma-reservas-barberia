@@ -9,7 +9,10 @@ import { AuthService } from './services/auth.service';
   template: `
     <div class="franja-barberia" aria-hidden="true"></div>
     <header class="navbar">
-      <a class="marca" routerLink="/servicios">F16 HOUSE BARBER</a>
+      <a class="marca" routerLink="/">
+        <img src="img/logo-f16.png" alt="F16" width="82" height="32" />
+        <span>HOUSE BARBER</span>
+      </a>
       <nav aria-label="Navegación principal">
         <a routerLink="/servicios" routerLinkActive="activo">Servicios</a>
         <a routerLink="/reservar" routerLinkActive="activo">Reservar</a>
@@ -33,6 +36,12 @@ import { AuthService } from './services/auth.service';
     <main class="contenedor">
       <router-outlet />
     </main>
+
+    <footer class="pie">
+      <p><strong>F16 HOUSE BARBER</strong> · Precisión que impone estilo</p>
+      <p>Macas, Morona Santiago · Lun a sáb 9:00–21:00 · Dom 9:00–17:00</p>
+      <p>Pagas al terminar, en efectivo o por transferencia.</p>
+    </footer>
   `,
   styleUrl: './app.css',
 })

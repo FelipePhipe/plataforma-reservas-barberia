@@ -8,23 +8,27 @@ import { Servicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <section class="hero">
-      <div>
-        <span class="badge-ubicacion">Macas · Morona Santiago</span>
-        <h1>F16 HOUSE BARBER</h1>
-        <p>Reserva tu turno en línea con Jonathan. Sin esperar respuesta por WhatsApp y con confirmación inmediata.</p>
-        <div class="datos-rapidos">
-          <span><strong>Lun - Sáb:</strong> 09:00 a 21:00</span>
-          <span><strong>Domingos:</strong> 09:00 a 17:00</span>
-          <span><strong>Pago:</strong> Efectivo o transferencia</span>
-        </div>
-        <a class="btn-dorado" routerLink="/reservar">Reservar turno ahora</a>
+    <section class="hero" aria-labelledby="titulo-portada">
+      <span class="badge-ubicacion">Macas · Morona Santiago</span>
+      <h1 id="titulo-portada" class="titulo">
+        <img class="logo" src="img/logo-f16.png" alt="F16" width="320" height="125" />
+        <span class="nombre">HOUSE BARBER</span>
+      </h1>
+      <p class="lema">Precisión que impone estilo</p>
+      <div class="acciones-hero">
+        <a class="btn-dorado" routerLink="/reservar">Reservar turno</a>
+        <a class="btn-borde" href="#precios" (click)="irAPrecios($event)">Ver precios</a>
       </div>
+      <p class="datos-rapidos">
+        <span><strong>Lun a sáb:</strong> 9:00–21:00</span>
+        <span><strong>Dom:</strong> 9:00–17:00</span>
+        <span><strong>Pago:</strong> efectivo o transferencia, al terminar</span>
+      </p>
     </section>
 
     <section class="catalogo">
       <div class="header-cat">
-        <h2>Servicios y Precios</h2>
+        <h2 id="precios" tabindex="-1">Servicios y precios</h2>
         <div class="filtros" role="group" aria-label="Filtrar por categoría">
           @for (cat of categorias; track cat) {
             <button
@@ -90,5 +94,12 @@ export class CatalogoComponent implements OnInit {
     } finally {
       this.cargando.set(false);
     }
+  }
+
+  irAPrecios(evento: Event): void {
+    evento.preventDefault();
+    const titulo = document.getElementById('precios');
+    titulo?.scrollIntoView({ behavior: 'smooth' });
+    titulo?.focus({ preventScroll: true });
   }
 }

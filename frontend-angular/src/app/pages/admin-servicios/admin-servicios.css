@@ -1,29 +1,31 @@
 .header-admin { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
 .header-admin h1 { margin: 0; }
-.btn-semilla { background: var(--negro); color: var(--dorado); border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.btn-semilla { background: var(--dorado); color: var(--negro); border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
 .layout-admin { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
 @media (max-width: 850px) { .layout-admin { grid-template-columns: 1fr; } }
-.card { border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px; background: var(--blanco); }
+.card { border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px; background: var(--superficie); }
 .card h2 { margin-top: 0; font-size: 1.2rem; }
 .campo { display: flex; flex-direction: column; margin-bottom: 12px; min-width: 0; }
 .campo label { font-weight: 600; font-size: 0.88rem; margin-bottom: 4px; }
-.campo input, .campo select { width: 100%; padding: 8px 10px; border: 1.5px solid var(--borde); border-radius: 6px; background: var(--blanco); }
+.campo input, .campo select { width: 100%; padding: 8px 10px; border: 1.5px solid var(--borde); border-radius: 6px; background: var(--superficie-2); color: var(--texto); }
 .campo input.invalido { border-color: var(--error); }
 .error-campo { color: var(--error); font-size: 0.82rem; margin-top: 4px; }
 .doble { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .acciones { display: flex; gap: 8px; }
-.btn-primario { flex: 1; background: var(--negro); color: var(--dorado); border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+.btn-primario { flex: 1; background: var(--dorado); color: var(--negro); border: none; padding: 10px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+.btn-primario:hover:not(:disabled) { background: var(--dorado-claro); }
 .btn-primario:disabled { opacity: 0.6; }
-.btn-sec { background: var(--blanco); color: var(--negro); border: 1.5px solid var(--negro); padding: 10px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-.alerta { background: var(--fondo); border-left: 4px solid var(--dorado-oscuro); padding: 10px; margin-bottom: 12px; font-size: 0.88rem; }
-.alerta.error { background: #fee2e2; border-left-color: var(--error); color: #991b1b; }
+.btn-sec { background: transparent; color: var(--texto); border: 1.5px solid var(--borde); padding: 10px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.alerta { background: var(--superficie-2); border-left: 4px solid var(--dorado); padding: 10px; margin-bottom: 12px; font-size: 0.88rem; }
+.alerta.error { background: rgba(255, 107, 107, .12); border-left-color: var(--error); color: var(--error); }
 .tabla-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--borde); }
-th { font-family: var(--fuente-titulos); font-size: 0.9rem; }
-.estado-pill { background: #dcfce7; color: var(--exito); padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-.estado-pill.oculto { background: var(--fondo); color: var(--texto-suave); }
+th { font-family: var(--fuente-titulos); font-size: 0.9rem; color: var(--texto-suave); }
+td small { color: var(--texto-suave); }
+.estado-pill { background: rgba(95, 208, 143, .15); color: var(--exito); padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.estado-pill.oculto { background: var(--superficie-2); color: var(--texto-suave); }
 .btns { white-space: nowrap; }
 .btns .btn-sm + .btn-sm { margin-left: 6px; }
-.btn-sm { padding: 5px 10px; border: 1px solid var(--borde); background: var(--blanco); border-radius: 6px; cursor: pointer; font-size: 0.82rem; }
-.btn-sm:hover:not(:disabled) { border-color: var(--negro); }
+.btn-sm { padding: 5px 10px; border: 1px solid var(--borde); background: transparent; color: var(--texto); border-radius: 6px; cursor: pointer; font-size: 0.82rem; }
+.btn-sm:hover:not(:disabled) { border-color: var(--dorado); }

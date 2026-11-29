@@ -15,10 +15,11 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('muestra el nombre de la barbería en la barra superior', async () => {
+  it('muestra el logo F16 y el nombre de la barbería en la barra superior', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.marca')?.textContent).toContain('F16 HOUSE BARBER');
+    const marca = (fixture.nativeElement as HTMLElement).querySelector('.marca');
+    expect(marca?.querySelector('img')?.getAttribute('alt')).toBe('F16');
+    expect(marca?.textContent).toContain('HOUSE BARBER');
   });
 });
