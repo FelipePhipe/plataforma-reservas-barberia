@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { collection, getDocs, addDoc, updateDoc, doc, setDoc } from 'firebase/firestore';
+import { collection, getDocs, addDoc, updateDoc, doc, setDoc, arrayUnion } from 'firebase/firestore';
 import { db } from '../firebase.config';
 import { Servicio } from '../models/servicio.model';
 import { Barbero } from '../models/barbero.model';
@@ -24,6 +24,8 @@ export class ServicioService {
       duracionMin: Number(servicio.duracionMin),
       precio: Number(servicio.precio),
     });
+    const barberos = await getDocs(collection(db, 'barberos'));
+    await Promise.all(barberos.docs.map((b) => updateDoc(b.ref, { serviciosIds: arrayUnion(docRef.id) })));
     return docRef.id;
   }
 

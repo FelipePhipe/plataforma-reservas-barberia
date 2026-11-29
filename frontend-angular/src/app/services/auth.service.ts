@@ -20,13 +20,19 @@ export class AuthService {
 
   constructor() {
     onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        await this.cargarPerfilUsuario(user.uid, user.email || '');
-      } else {
+      try {
+        if (user) {
+          await this.cargarPerfilUsuario(user.uid, user.email || '');
+        } else {
+          this.usuarioActual.set(null);
+        }
+      } catch {
+        
         this.usuarioActual.set(null);
+      } finally {
+        this.cargandoAuth.set(false);
+        this.avisarSesionLista();
       }
-      this.cargandoAuth.set(false);
-      this.avisarSesionLista();
     });
   }
 
@@ -46,7 +52,7 @@ export class AuthService {
     }
   }
 
-  // Registro público: SIEMPRE asigna rol 'cliente' (Requisito de la guía)
+  
   async registrarCliente(nombre: string, telefono: string, email: string, pass: string): Promise<void> {
     const cred = await createUserWithEmailAndPassword(auth, email.trim(), pass);
     const nuevoUsuario: Usuario = {
