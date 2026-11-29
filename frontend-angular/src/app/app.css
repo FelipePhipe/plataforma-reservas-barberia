@@ -16,6 +16,9 @@ nav a.activo { background: var(--dorado); color: var(--negro); }
 .pie { border-top: 1px solid var(--borde); padding: 20px 16px; text-align: center; color: var(--texto-suave); font-size: 0.85rem; }
 .pie p { margin: 4px 0; }
 .pie strong { color: var(--dorado); font-family: var(--fuente-titulos); letter-spacing: 0.06em; }
+.pie .redes { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
+.pie .redes a { color: var(--dorado); text-decoration: none; font-weight: 600; }
+.pie .redes a:hover { text-decoration: underline; }
 
 @media (max-width: 640px) {
   .navbar { padding: 10px 16px; }

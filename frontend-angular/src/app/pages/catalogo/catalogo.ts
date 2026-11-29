@@ -2,6 +2,7 @@ import { Component, OnInit, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ServicioService } from '../../services/servicio.service';
 import { Servicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
+import { GALERIA, NEGOCIO } from '../../negocio.config';
 
 @Component({
   selector: 'app-catalogo',
@@ -68,6 +69,31 @@ import { Servicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
         </div>
       }
     </section>
+
+    @if (galeria.length > 0) {
+      <section class="galeria" aria-labelledby="titulo-galeria">
+        <h2 id="titulo-galeria">Nuestros cortes</h2>
+        <div class="grid-galeria">
+          @for (foto of galeria; track foto.archivo) {
+            <figure>
+              <img [src]="foto.archivo" [alt]="foto.descripcion" loading="lazy" width="900" height="677" />
+            </figure>
+          }
+        </div>
+      </section>
+    }
+
+    <section class="como-llegar" aria-labelledby="titulo-llegar">
+      <h2 id="titulo-llegar">Cómo llegar</h2>
+      <p>{{ negocio.direccion }}</p>
+      <div class="contactos">
+        <a class="btn-borde" [href]="negocio.mapa" target="_blank" rel="noopener">Ver en Google Maps</a>
+        @if (negocio.whatsapp) {
+          <a class="btn-borde" [href]="negocio.whatsapp" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        }
+        <a class="btn-borde" [href]="negocio.instagram" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </section>
   `,
   styleUrl: './catalogo.css',
 })
@@ -77,6 +103,8 @@ export class CatalogoComponent implements OnInit {
   error = signal<string>('');
   categoriaSeleccionada = signal<string>('Todos');
   categorias = ['Todos', ...CATEGORIAS_SERVICIO];
+  readonly negocio = NEGOCIO;
+  readonly galeria = GALERIA;
 
   serviciosFiltrados = computed(() => {
     const cat = this.categoriaSeleccionada();

@@ -33,6 +33,8 @@ const contenido = `export const environment = {
     messagingSenderId: '${process.env.FIREBASE_MESSAGING_SENDER_ID}',
     appId: '${process.env.FIREBASE_APP_ID}',
   },
+  // Opcional: WhatsApp del local en formato internacional sin "+" (no se guarda en el repositorio público)
+  whatsapp: '${process.env.NEGOCIO_WHATSAPP ?? ''}',
 };
 `;
 
