@@ -1,0 +1,54 @@
+.agenda { max-width: 900px; margin: 0 auto; }
+.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.cabecera h1 { margin: 0; }
+.selector-dia { display: flex; align-items: center; gap: 6px; }
+.selector-dia input { padding: 7px 10px; border: 1.5px solid var(--borde); border-radius: 6px; color-scheme: dark; }
+.fecha-larga { color: var(--texto-suave); text-transform: capitalize; margin: 6px 0 18px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.dato { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.dato span { color: var(--texto-suave); font-size: 0.85rem; }
+.dato strong { font-family: var(--fuente-titulos); font-size: 1.25rem; color: var(--dorado); }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filtros button { padding: 7px 14px; border: 1.5px solid var(--borde); background: var(--superficie); border-radius: 8px; cursor: pointer; font-weight: 600; }
+.filtros button:hover { border-color: var(--dorado); }
+.filtros button.activo { background: var(--dorado); color: var(--negro); border-color: var(--dorado); }
+
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.turno { display: grid; grid-template-columns: 90px 1fr auto; align-items: center; gap: 14px; padding: 14px 16px; background: var(--superficie); border: 1px solid var(--borde); border-left: 4px solid var(--dorado); border-radius: var(--radio); }
+.turno.atendida { border-left-color: var(--exito); }
+.turno.cancelada { border-left-color: var(--borde); opacity: 0.65; }
+.hora { display: flex; flex-direction: column; }
+.hora strong { font-family: var(--fuente-titulos); font-size: 1.6rem; line-height: 1; }
+.hora span { color: var(--texto-suave); font-size: 0.85rem; }
+.datos { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cliente { font-size: 1.15rem; }
+.telefono { color: var(--dorado); width: fit-content; }
+.estado { font-size: 0.78rem; font-weight: 600; width: fit-content; padding: 2px 8px; border-radius: 999px; margin-top: 4px; }
+.estado.confirmada { background: rgba(212, 175, 55, .15); color: var(--dorado); }
+.estado.atendida { background: rgba(95, 208, 143, .15); color: var(--exito); }
+.estado.cancelada { background: rgba(255, 107, 107, .15); color: var(--error); }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.confirmar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.btn-sm, .btn-principal, .btn-secundario, .btn-peligro { padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+.btn-sm { padding: 7px 12px; background: var(--superficie); border: 1.5px solid var(--borde); }
+.btn-sm:hover:not(:disabled) { border-color: var(--dorado); }
+.btn-sm:disabled { opacity: 0.5; cursor: default; }
+.btn-principal { background: var(--dorado); color: var(--negro); border: none; }
+.btn-principal:disabled, .btn-peligro:disabled { opacity: 0.6; }
+.btn-secundario { background: transparent; border: 1.5px solid var(--borde); }
+.btn-secundario:hover { border-color: var(--dorado); }
+.btn-peligro { background: var(--error); color: var(--negro); border: none; }
+.aviso { padding: 10px 12px; border-radius: 8px; }
+.aviso.exito { background: rgba(95, 208, 143, .12); color: var(--exito); }
+.aviso.error { background: rgba(255, 107, 107, .12); color: var(--error); }
+.nota { color: var(--texto-suave); font-size: 0.85rem; }
+.estado-vacio { padding: 24px; text-align: center; color: var(--texto-suave); border: 1.5px dashed var(--borde); border-radius: var(--radio); }
+
+@media (max-width: 640px) {
+  .turno { grid-template-columns: 70px 1fr; }
+  .acciones { grid-column: 1 / -1; justify-content: flex-start; }
+}

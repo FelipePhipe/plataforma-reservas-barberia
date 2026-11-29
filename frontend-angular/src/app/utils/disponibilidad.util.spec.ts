@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   diasReservables, fechaGye, horaTexto, horariosDelDia,
-  validarReserva, puedeCancelar, puedeMarcarAtendida, Franja,
+  validarReserva, puedeCancelar, puedeMarcarAtendida, sumarDias, Franja,
 } from './disponibilidad.util';
 
 
@@ -58,5 +58,11 @@ describe('Reglas de disponibilidad de F16 HOUSE BARBER', () => {
   it('solo se marca ATENDIDA cuando la cita ya terminó', () => {
     expect(puedeMarcarAtendida('CONFIRMADA', new Date(ahora.getTime() + 60_000), ahora)).toBe(false);
     expect(puedeMarcarAtendida('CONFIRMADA', new Date(ahora.getTime() - 60_000), ahora)).toBe(true);
+  });
+
+  it('sumarDias avanza y retrocede días, también entre meses', () => {
+    expect(sumarDias('2026-11-30', 1)).toBe('2026-12-01');
+    expect(sumarDias('2026-12-01', -1)).toBe('2026-11-30');
+    expect(sumarDias('2026-12-31', 1)).toBe('2027-01-01');
   });
 });

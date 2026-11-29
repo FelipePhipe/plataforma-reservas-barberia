@@ -108,3 +108,6 @@ export function puedeCancelar(estado: string, inicio: Date, esAdmin: boolean, ah
 }
 
 export const puedeMarcarAtendida = (estado: string, fin: Date, ahora = new Date()) => estado === 'CONFIRMADA' && fin <= ahora;
+
+
+export const sumarDias = (clave: string, dias: number) => claveDia(sumarMinutos(fechaGye(clave, 12 * 60), dias * 24 * 60));
