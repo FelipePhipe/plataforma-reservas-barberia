@@ -1,0 +1,67 @@
+<section class="mis-turnos">
+  <h1>Mis turnos</h1>
+
+  @if (mensajeExito()) {
+    <p class="aviso exito" role="status">{{ mensajeExito() }}</p>
+  }
+  @if (mensajeError()) {
+    <p class="aviso error" role="alert">{{ mensajeError() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="nota">Cargando tus turnos...</p>
+  } @else {
+    <h2>Próximos</h2>
+    @if (proximos().length === 0) {
+      <div class="vacio">
+        <p>No tienes turnos próximos.</p>
+        <a routerLink="/reservar" class="btn-principal">Reservar un turno</a>
+      </div>
+    } @else {
+      <ul class="lista">
+        @for (r of proximos(); track r.id) {
+          <li class="tarjeta">
+            <div class="datos">
+              <strong>{{ r.servicioNombre }}</strong> con {{ r.barberoNombre }}
+              <span>{{ textoFecha(r.inicio) }}, de {{ textoHora(r.inicio) }} a {{ textoHora(r.fin) }}</span>
+              <span class="estado confirmada">{{ textoEstado(r.estado) }}</span>
+            </div>
+
+            @if (confirmandoId() === r.id) {
+              <div class="confirmar" role="group" aria-label="Confirmar cancelación">
+                <span>¿Seguro que quieres cancelar este turno?</span>
+                <button type="button" class="btn-peligro" [disabled]="cancelandoId() === r.id" (click)="cancelar(r)">
+                  {{ cancelandoId() === r.id ? 'Cancelando...' : 'Sí, cancelar' }}
+                </button>
+                <button type="button" class="btn-secundario" (click)="noCancelar()">No</button>
+              </div>
+            } @else if (sePuedeCancelar(r)) {
+              <button type="button" class="btn-secundario" (click)="pedirConfirmacion(r.id)">Cancelar turno</button>
+            } @else {
+              <span class="nota">Ya no se puede cancelar (falta menos de 1 hora).</span>
+            }
+          </li>
+        }
+      </ul>
+    }
+
+    <h2>Historial</h2>
+    @if (historial().length === 0) {
+      <p class="nota">Aún no tienes turnos anteriores.</p>
+    } @else {
+      <ul class="lista">
+        @for (r of historial(); track r.id) {
+          <li class="tarjeta pasada">
+            <div class="datos">
+              <strong>{{ r.servicioNombre }}</strong> con {{ r.barberoNombre }}
+              <span>{{ textoFecha(r.inicio) }}, de {{ textoHora(r.inicio) }} a {{ textoHora(r.fin) }}</span>
+              <span class="estado" [class.cancelada]="r.estado === 'CANCELADA'" [class.atendida]="r.estado === 'ATENDIDA'">
+                {{ textoEstado(r.estado) }}
+              </span>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  }
+</section>
