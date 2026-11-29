@@ -3,6 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { ServicioService } from '../../services/servicio.service';
 import { Servicio, CategoriaServicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
 
+type CampoServicio = 'nombre' | 'descripcion' | 'duracionMin' | 'precio';
+
 @Component({
   selector: 'app-admin-servicios',
   standalone: true,
@@ -22,13 +24,16 @@ import { Servicio, CategoriaServicio, CATEGORIAS_SERVICIO } from '../../models/s
         <h2>{{ idEditando() ? 'Editar Servicio' : 'Nuevo Servicio' }}</h2>
 
         @if (mensaje()) {
-          <div class="alerta">{{ mensaje() }}</div>
+          <div class="alerta" [class.error]="esError()" [attr.role]="esError() ? 'alert' : 'status'">{{ mensaje() }}</div>
         }
 
         <form (ngSubmit)="guardar()" novalidate>
           <div class="campo">
             <label for="sNom">Nombre</label>
-            <input id="sNom" name="nombre" [(ngModel)]="nombre" placeholder="Ej. Corte degradado" />
+            <input id="sNom" name="nombre" [(ngModel)]="nombre" (input)="limpiarError('nombre')"
+              placeholder="Ej. Corte degradado" [class.invalido]="errores().nombre"
+              [attr.aria-invalid]="!!errores().nombre" aria-describedby="err-nombre" />
+            @if (errores().nombre) { <span id="err-nombre" class="error-campo">{{ errores().nombre }}</span> }
           </div>
 
           <div class="campo">
@@ -41,24 +46,33 @@ import { Servicio, CategoriaServicio, CATEGORIAS_SERVICIO } from '../../models/s
           </div>
 
           <div class="campo">
-            <label for="sDesc">Descripción</label>
-            <input id="sDesc" name="descripcion" [(ngModel)]="descripcion" />
+            <label for="sDesc">Descripción (opcional)</label>
+            <input id="sDesc" name="descripcion" [(ngModel)]="descripcion" (input)="limpiarError('descripcion')"
+              [class.invalido]="errores().descripcion"
+              [attr.aria-invalid]="!!errores().descripcion" aria-describedby="err-descripcion" />
+            @if (errores().descripcion) { <span id="err-descripcion" class="error-campo">{{ errores().descripcion }}</span> }
           </div>
 
           <div class="doble">
             <div class="campo">
               <label for="sDur">Duración (min)</label>
-              <input id="sDur" name="duracion" type="number" step="5" min="5" [(ngModel)]="duracionMin" />
+              <input id="sDur" name="duracion" type="number" step="5" min="5" max="240" [(ngModel)]="duracionMin"
+                (input)="limpiarError('duracionMin')" [class.invalido]="errores().duracionMin"
+                [attr.aria-invalid]="!!errores().duracionMin" aria-describedby="err-duracion" />
+              @if (errores().duracionMin) { <span id="err-duracion" class="error-campo">{{ errores().duracionMin }}</span> }
             </div>
             <div class="campo">
               <label for="sPre">Precio ($)</label>
-              <input id="sPre" name="precio" type="number" step="0.5" min="0" [(ngModel)]="precio" />
+              <input id="sPre" name="precio" type="number" step="0.5" min="0" max="200" [(ngModel)]="precio"
+                (input)="limpiarError('precio')" [class.invalido]="errores().precio"
+                [attr.aria-invalid]="!!errores().precio" aria-describedby="err-precio" />
+              @if (errores().precio) { <span id="err-precio" class="error-campo">{{ errores().precio }}</span> }
             </div>
           </div>
 
           <div class="acciones">
             <button type="submit" class="btn-primario" [disabled]="guardando()">
-              {{ idEditando() ? 'Actualizar' : 'Guardar Servicio' }}
+              {{ guardando() ? 'Guardando...' : idEditando() ? 'Actualizar' : 'Guardar Servicio' }}
             </button>
             @if (idEditando()) {
               <button type="button" class="btn-sec" (click)="limpiar()">Cancelar</button>
@@ -85,7 +99,7 @@ import { Servicio, CategoriaServicio, CATEGORIAS_SERVICIO } from '../../models/s
                 <tr>
                   <td><strong>{{ s.nombre }}</strong><br><small>{{ s.categoria }}</small></td>
                   <td>{{ s.duracionMin }} min</td>
-                  <td>\${{ s.precio.toFixed(2) }}</td>
+                  <td>{{ s.precioDesde ? 'desde ' : '' }}\${{ s.precio.toFixed(2) }}</td>
                   <td>
                     <span class="estado-pill" [class.oculto]="!s.activo">
                       {{ s.activo ? 'Visible' : 'Oculto' }}
@@ -93,7 +107,7 @@ import { Servicio, CategoriaServicio, CATEGORIAS_SERVICIO } from '../../models/s
                   </td>
                   <td class="btns">
                     <button type="button" class="btn-sm" (click)="editar(s)">Editar</button>
-                    <button type="button" class="btn-sm" (click)="alternarEstado(s)">
+                    <button type="button" class="btn-sm" (click)="alternarEstado(s)" [disabled]="guardando()">
                       {{ s.activo ? 'Ocultar' : 'Mostrar' }}
                     </button>
                   </td>
@@ -105,34 +119,15 @@ import { Servicio, CategoriaServicio, CATEGORIAS_SERVICIO } from '../../models/s
       </section>
     </div>
   `,
-  styles: [`
-    .header-admin { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-    .btn-semilla { background: #1f4e9c; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-    .layout-admin { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 850px) { .layout-admin { grid-template-columns: 1fr; } }
-    .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; background: #fff; }
-    .campo { display: flex; flex-direction: column; margin-bottom: 12px; min-width: 0; }
-    .campo label { font-weight: 600; font-size: 0.88rem; margin-bottom: 4px; }
-    .campo input, .campo select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 6px; }
-    .doble { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .acciones { display: flex; gap: 8px; }
-    .btn-primario { flex: 1; background: #151515; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; }
-    .btn-sec { background: #64748b; color: #fff; border: none; padding: 10px; border-radius: 6px; cursor: pointer; }
-    .alerta { background: #f1f5f9; border-left: 4px solid #1f4e9c; padding: 10px; margin-bottom: 12px; font-size: 0.88rem; }
-    .tabla-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; }
-    .estado-pill { background: #dcfce7; color: #166534; padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-    .estado-pill.oculto { background: #f1f5f9; color: #64748b; }
-    .btns { display: flex; gap: 6px; }
-    .btn-sm { padding: 5px 10px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; font-size: 0.82rem; }
-  `]
+  styleUrl: './admin-servicios.css',
 })
 export class AdminServiciosComponent implements OnInit {
   servicios = signal<Servicio[]>([]);
   guardando = signal<boolean>(false);
   mensaje = signal<string>('');
+  esError = signal<boolean>(false);
   idEditando = signal<string | null>(null);
+  errores = signal<Partial<Record<CampoServicio, string>>>({});
 
   nombre = '';
   categorias = CATEGORIAS_SERVICIO;
@@ -144,7 +139,11 @@ export class AdminServiciosComponent implements OnInit {
   constructor(private servicioService: ServicioService) {}
 
   async ngOnInit(): Promise<void> {
-    await this.cargar();
+    try {
+      await this.cargar();
+    } catch {
+      this.avisar('No se pudo cargar el catálogo. Revisa tu conexión.', true);
+    }
   }
 
   async cargar(): Promise<void> {
@@ -156,39 +155,86 @@ export class AdminServiciosComponent implements OnInit {
     try {
       await this.servicioService.poblarCatalogoInicial();
       await this.cargar();
-      this.mensaje.set('Servicios base de F16 House Barber y perfil de Jonathan cargados en Firestore.');
+      this.avisar('Servicios base de F16 House Barber y perfil de Jonathan cargados en Firestore.');
+    } catch {
+      this.avisar('No se pudieron cargar los servicios base. Intenta de nuevo.', true);
     } finally {
       this.guardando.set(false);
     }
   }
 
-  async guardar(): Promise<void> {
-    if (!this.nombre.trim() || !this.duracionMin || this.duracionMin < 5 || this.precio === null || this.precio < 0) {
-      this.mensaje.set('Verifica que el nombre, duración (>= 5 min) y precio (>= 0) sean válidos.');
-      return;
+  limpiarError(campo: CampoServicio): void {
+    if (this.errores()[campo]) {
+      this.errores.update((e) => ({ ...e, [campo]: undefined }));
     }
+  }
+
+  
+  private validar(): boolean {
+    const e: Partial<Record<CampoServicio, string>> = {};
+    const nombre = this.nombre.trim();
+
+    if (!nombre) {
+      e.nombre = 'Ingresa el nombre del servicio.';
+    } else if (nombre.length < 3 || nombre.length > 60) {
+      e.nombre = 'El nombre debe tener entre 3 y 60 caracteres.';
+    } else if (
+      this.servicios().some(
+        (s) => s.id !== this.idEditando() && s.nombre.trim().toLowerCase() === nombre.toLowerCase()
+      )
+    ) {
+      e.nombre = 'Ya existe un servicio con ese nombre.';
+    }
+
+    if (this.descripcion.trim().length > 150) {
+      e.descripcion = 'La descripción puede tener máximo 150 caracteres.';
+    }
+
+    const dur = this.duracionMin;
+    if (dur === null || dur === undefined || String(dur) === '') {
+      e.duracionMin = 'Ingresa la duración.';
+    } else if (!Number.isInteger(Number(dur)) || dur < 5 || dur > 240 || dur % 5 !== 0) {
+      e.duracionMin = 'Entre 5 y 240 minutos, en múltiplos de 5.';
+    }
+
+    const pre = this.precio;
+    if (pre === null || pre === undefined || String(pre) === '') {
+      e.precio = 'Ingresa el precio.';
+    } else if (pre < 0 || pre > 200) {
+      e.precio = 'El precio debe estar entre $0 y $200.';
+    }
+
+    this.errores.set(e);
+    return Object.keys(e).length === 0;
+  }
+
+  async guardar(): Promise<void> {
+    this.mensaje.set('');
+    if (!this.validar()) return;
 
     this.guardando.set(true);
     try {
-      const datos: Omit<Servicio, 'id'> = {
+      const datos = {
         nombre: this.nombre.trim(),
         categoria: this.categoria,
         descripcion: this.descripcion.trim(),
         duracionMin: Number(this.duracionMin),
         precio: Number(this.precio),
-        activo: true
       };
 
       const id = this.idEditando();
       if (id) {
+        // Al editar NO se cambia "activo": un servicio oculto sigue oculto
         await this.servicioService.actualizarServicio(id, datos);
-        this.mensaje.set('Servicio actualizado. Las reservas previas conservan su duración original.');
+        this.avisar('Servicio actualizado. Las reservas previas conservan su duración original.');
       } else {
-        await this.servicioService.crearServicio(datos);
-        this.mensaje.set('Servicio agregado al catálogo.');
+        await this.servicioService.crearServicio({ ...datos, activo: true });
+        this.avisar('Servicio agregado al catálogo.');
       }
       this.limpiar();
       await this.cargar();
+    } catch {
+      this.avisar('No se pudo guardar el servicio. Revisa tu conexión e intenta de nuevo.', true);
     } finally {
       this.guardando.set(false);
     }
@@ -196,6 +242,8 @@ export class AdminServiciosComponent implements OnInit {
 
   editar(s: Servicio): void {
     this.idEditando.set(s.id || null);
+    this.errores.set({});
+    this.mensaje.set('');
     this.nombre = s.nombre;
     this.categoria = s.categoria;
     this.descripcion = s.descripcion;
@@ -205,17 +253,30 @@ export class AdminServiciosComponent implements OnInit {
 
   async alternarEstado(s: Servicio): Promise<void> {
     if (!s.id) return;
-    await this.servicioService.actualizarServicio(s.id, { activo: !s.activo });
-    this.mensaje.set(s.activo ? 'Servicio oculto del catálogo (historial conservado).' : 'Servicio visible nuevamente.');
-    await this.cargar();
+    this.guardando.set(true);
+    try {
+      await this.servicioService.actualizarServicio(s.id, { activo: !s.activo });
+      this.avisar(s.activo ? 'Servicio oculto del catálogo (historial conservado).' : 'Servicio visible nuevamente.');
+      await this.cargar();
+    } catch {
+      this.avisar('No se pudo cambiar el estado del servicio.', true);
+    } finally {
+      this.guardando.set(false);
+    }
   }
 
   limpiar(): void {
     this.idEditando.set(null);
+    this.errores.set({});
     this.nombre = '';
     this.categoria = 'Cortes';
     this.descripcion = '';
     this.duracionMin = 30;
     this.precio = 5;
+  }
+
+  private avisar(texto: string, error = false): void {
+    this.mensaje.set(texto);
+    this.esError.set(error);
   }
 }
