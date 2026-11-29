@@ -1,0 +1,27 @@
+.horario { max-width: 620px; margin: 0 auto; }
+.ayuda { color: var(--texto-suave); margin: -6px 0 18px; }
+.ayuda strong { color: var(--texto); }
+.card { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.dias { list-style: none; padding: 0; margin: 0 0 16px; }
+.fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+.fila:last-child { border-bottom: none; }
+.fila.cerrado .dia span { color: var(--texto-suave); }
+.dia { display: flex; align-items: center; gap: 10px; min-width: 130px; font-weight: 600; cursor: pointer; }
+.dia input { width: 18px; height: 18px; accent-color: var(--dorado); }
+.horas { display: flex; align-items: center; gap: 8px; color: var(--texto-suave); }
+.horas input { padding: 7px 10px; border: 1.5px solid var(--borde); border-radius: 6px; color-scheme: dark; }
+.horas input.invalido { border-color: var(--error); }
+.error-campo { flex-basis: 100%; color: var(--error); font-size: 0.82rem; }
+.nota { color: var(--texto-suave); font-size: 0.9rem; }
+
+.btn-principal { width: 100%; padding: 11px; background: var(--dorado); color: var(--negro); border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.btn-principal:hover:not(:disabled) { background: var(--dorado-claro); }
+.btn-principal:disabled { opacity: 0.6; }
+.aviso { padding: 10px 12px; border-radius: 8px; margin: 0 0 14px; }
+.aviso p { margin: 0; }
+.aviso ul { margin: 8px 0 0; padding-left: 18px; }
+.aviso.exito { background: rgba(95, 208, 143, .12); color: var(--exito); }
+.aviso.error { background: rgba(255, 107, 107, .12); color: var(--error); }
+.estado-vacio { padding: 20px; text-align: center; color: var(--texto-suave); border: 1.5px dashed var(--borde); border-radius: var(--radio); }

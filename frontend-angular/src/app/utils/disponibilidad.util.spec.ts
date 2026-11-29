@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   diasReservables, fechaGye, horaTexto, horariosDelDia,
-  validarReserva, puedeCancelar, puedeMarcarAtendida, sumarDias, Franja,
+  validarReserva, puedeCancelar, puedeMarcarAtendida, sumarDias, turnosFueraDeHorario, Franja,
 } from './disponibilidad.util';
 
 
@@ -64,5 +64,12 @@ describe('Reglas de disponibilidad de F16 HOUSE BARBER', () => {
     expect(sumarDias('2026-11-30', 1)).toBe('2026-12-01');
     expect(sumarDias('2026-12-01', -1)).toBe('2026-11-30');
     expect(sumarDias('2026-12-31', 1)).toBe('2027-01-01');
+  });
+
+  it('detecta turnos que quedarían fuera si se acorta el horario', () => {
+    const turno = { inicio: fechaGye(manana, 20 * 60), fin: fechaGye(manana, 20 * 60 + 30) }; // miércoles 20:00-20:30
+    const hasta20 = franjas.map((f) => (f.dia === 3 ? { ...f, fin: '20:00' } : f));
+    expect(turnosFueraDeHorario([turno, reservaExistente], hasta20)).toEqual([turno]);
+    expect(turnosFueraDeHorario([turno], franjas)).toEqual([]);
   });
 });

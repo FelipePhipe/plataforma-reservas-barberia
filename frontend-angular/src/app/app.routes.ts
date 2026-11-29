@@ -6,6 +6,7 @@ import { ReservarComponent } from './pages/reservar/reservar';
 import { MisTurnosComponent } from './pages/mis-turnos/mis-turnos';
 import { AdminAgendaComponent } from './pages/admin-agenda/admin-agenda';
 import { AdminBloqueosComponent } from './pages/admin-bloqueos/admin-bloqueos';
+import { AdminHorarioComponent } from './pages/admin-horario/admin-horario';
 import { adminGuard } from './guards/admin.guard';
 import { authGuard } from './guards/auth.guard';
 
@@ -17,6 +18,7 @@ export const routes: Routes = [
   { path: 'acceso', component: AccesoComponent },
   { path: 'admin/agenda', component: AdminAgendaComponent, canActivate: [adminGuard] },
   { path: 'admin/bloqueos', component: AdminBloqueosComponent, canActivate: [adminGuard] },
+  { path: 'admin/horario', component: AdminHorarioComponent, canActivate: [adminGuard] },
   { path: 'admin/servicios', component: AdminServiciosComponent, canActivate: [adminGuard] },
   { path: '**', redirectTo: 'servicios' },
 ];

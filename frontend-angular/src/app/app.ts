@@ -22,6 +22,7 @@ import { AuthService } from './services/auth.service';
         @if (authService.usuarioActual()?.rol === 'admin') {
           <a routerLink="/admin/agenda" routerLinkActive="activo">Agenda</a>
           <a routerLink="/admin/bloqueos" routerLinkActive="activo">Bloqueos</a>
+          <a routerLink="/admin/horario" routerLinkActive="activo">Horario</a>
           <a routerLink="/admin/servicios" routerLinkActive="activo">Servicios (admin)</a>
         }
       </nav>
