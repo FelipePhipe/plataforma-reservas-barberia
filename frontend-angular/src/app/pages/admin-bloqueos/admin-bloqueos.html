@@ -1,0 +1,91 @@
+<section class="bloqueos">
+  <h1>Bloquear horas</h1>
+  <p class="ayuda">Para el almuerzo, un feriado o cuando no puedas atender. Esas horas aparecen tachadas para los clientes.</p>
+
+  <div class="layout">
+    <section class="card" aria-labelledby="titulo-nuevo">
+      <h2 id="titulo-nuevo">Nuevo bloqueo</h2>
+
+      @if (mensajeExito()) {
+        <p class="aviso exito" role="status">{{ mensajeExito() }}</p>
+      }
+      @if (mensajeError()) {
+        <p class="aviso error" role="alert">{{ mensajeError() }}</p>
+      }
+
+      <form (ngSubmit)="guardar()" novalidate>
+        <fieldset class="tipo">
+          <legend>¿Qué quieres bloquear?</legend>
+          <label><input type="radio" name="tipo" value="horas" [(ngModel)]="tipo" /> Unas horas</label>
+          <label><input type="radio" name="tipo" value="dia" [(ngModel)]="tipo" /> Todo el día</label>
+        </fieldset>
+
+        <div class="campo">
+          <label for="bFecha">Día</label>
+          <input id="bFecha" name="fecha" type="date" [min]="hoy" [(ngModel)]="fecha" (input)="limpiarError('fecha')"
+            [class.invalido]="errores().fecha" [attr.aria-invalid]="!!errores().fecha" aria-describedby="err-fecha" />
+          @if (errores().fecha) { <span id="err-fecha" class="error-campo">{{ errores().fecha }}</span> }
+        </div>
+
+        @if (tipo === 'horas') {
+          <div class="doble">
+            <div class="campo">
+              <label for="bDesde">Desde</label>
+              <input id="bDesde" name="desde" type="time" step="900" [(ngModel)]="desde" (input)="limpiarError('desde')"
+                [class.invalido]="errores().desde" [attr.aria-invalid]="!!errores().desde" aria-describedby="err-desde" />
+              @if (errores().desde) { <span id="err-desde" class="error-campo">{{ errores().desde }}</span> }
+            </div>
+            <div class="campo">
+              <label for="bHasta">Hasta</label>
+              <input id="bHasta" name="hasta" type="time" step="900" [(ngModel)]="hasta" (input)="limpiarError('hasta')"
+                [class.invalido]="errores().hasta" [attr.aria-invalid]="!!errores().hasta" aria-describedby="err-hasta" />
+              @if (errores().hasta) { <span id="err-hasta" class="error-campo">{{ errores().hasta }}</span> }
+            </div>
+          </div>
+        }
+
+        <div class="campo">
+          <label for="bMotivo">Motivo</label>
+          <input id="bMotivo" name="motivo" type="text" placeholder="Ej. Almuerzo, Feriado" [(ngModel)]="motivo"
+            (input)="limpiarError('motivo')" [class.invalido]="errores().motivo"
+            [attr.aria-invalid]="!!errores().motivo" aria-describedby="err-motivo" />
+          @if (errores().motivo) { <span id="err-motivo" class="error-campo">{{ errores().motivo }}</span> }
+        </div>
+
+        <button type="submit" class="btn-principal" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando...' : 'Guardar bloqueo' }}
+        </button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Bloqueos vigentes</h2>
+      @if (cargando()) {
+        <p class="estado-vacio">Cargando...</p>
+      } @else if (bloqueos().length === 0) {
+        <p class="estado-vacio">No hay bloqueos. Todas las horas del horario están disponibles.</p>
+      } @else {
+        <ul class="lista">
+          @for (b of bloqueos(); track b.id) {
+            <li class="item">
+              <div class="datos">
+                <strong>{{ textoFecha(b) }}</strong>
+                <span>{{ textoHoras(b) }} · {{ b.motivo }}</span>
+              </div>
+              @if (confirmandoId() === b.id) {
+                <div class="confirmar" role="group" aria-label="Confirmar eliminación">
+                  <button type="button" class="btn-peligro" [disabled]="eliminandoId() === b.id" (click)="eliminar(b)">
+                    {{ eliminandoId() === b.id ? 'Eliminando...' : 'Sí, eliminar' }}
+                  </button>
+                  <button type="button" class="btn-secundario" (click)="confirmandoId.set(null)">No</button>
+                </div>
+              } @else {
+                <button type="button" class="btn-secundario" (click)="pedirEliminar(b.id)">Eliminar</button>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+</section>
