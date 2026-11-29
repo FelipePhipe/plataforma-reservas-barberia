@@ -1,17 +1,20 @@
 export type EstadoReserva = 'CONFIRMADA' | 'CANCELADA' | 'ATENDIDA';
 
+
 export interface Reserva {
   id?: string;
-  clienteUid: string;
+  clienteId: string;          
   clienteNombre: string;
   clienteTelefono: string;
   servicioId: string;
-  servicioNombre: string;
+  servicioNombre: string;     
+  duracionMin: number;
+  precio: number;
   barberoId: string;
   barberoNombre: string;
-  fecha: string;       // "YYYY-MM-DD"
-  inicioISO: string;   // Timestamp ISO para validar solapamientos exactos
-  finISO: string;      // inicio + duracionMin + 10 min de limpieza
-  precio: number;
+  inicio: Date;
+  fin: Date;                  
   estado: EstadoReserva;
+  creadoEn?: Date;
+  actualizadoEn?: Date;
 }

@@ -1,0 +1,96 @@
+rules_version = '2';
+// Reglas de seguridad - Fase I - F16 HOUSE BARBER
+// Ocultar botones en Angular NO es seguridad: estas reglas son las que protegen los datos.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function autenticado() { return request.auth != null; }
+    function miUid() { return request.auth.uid; }
+    function esAdmin() {
+      return autenticado()
+        && exists(/databases/$(database)/documents/usuarios/$(miUid()))
+        && get(/databases/$(database)/documents/usuarios/$(miUid())).data.rol == 'admin';
+    }
+
+    // ---------- Usuarios: cada uno ve su perfil; el admin ve todos ----------
+    match /usuarios/{userId} {
+      allow read: if autenticado() && (miUid() == userId || esAdmin());
+      // El registro público SIEMPRE crea clientes
+      allow create: if autenticado() && miUid() == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.rol == 'cliente'
+        && request.resource.data.keys().hasOnly(['uid', 'nombre', 'telefono', 'email', 'rol', 'creadoEn']);
+      // Nadie puede cambiar su propio rol, uid ni correo desde la app
+      allow update: if autenticado() && miUid() == userId
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rol', 'uid', 'email']);
+      allow delete: if false;
+    }
+
+    // ---------- Catálogo público: todos leen, solo el admin escribe; no se borra (se oculta) ----------
+    match /servicios/{id} {
+      allow read: if true;
+      allow create, update: if esAdmin();
+      allow delete: if false;
+    }
+    match /barberos/{id} {
+      allow read: if true;
+      allow create, update: if esAdmin();
+      allow delete: if false;
+    }
+
+    // ---------- Bloqueos del dueño (almuerzo, feriados) ----------
+    match /bloqueos/{id} {
+      allow read: if true;
+      allow create, delete: if esAdmin();
+      allow update: if false;
+    }
+
+    // ---------- Reservas: solo el dueño de la reserva o el admin ----------
+    match /reservas/{id} {
+      allow read: if autenticado() && (resource.data.clienteId == miUid() || esAdmin());
+
+      // Se crea CONFIRMADA, a nombre propio, futura y junto con su ocupación (mismo id)
+      allow create: if autenticado()
+        && request.resource.data.clienteId == miUid()
+        && request.resource.data.estado == 'CONFIRMADA'
+        && request.resource.data.inicio is timestamp
+        && request.resource.data.fin is timestamp
+        && request.resource.data.inicio > request.time
+        && request.resource.data.fin > request.resource.data.inicio
+        && existsAfter(/databases/$(database)/documents/ocupaciones/$(id));
+
+      // Solo cambia el estado. CANCELADA y ATENDIDA son finales.
+      allow update: if autenticado()
+        && resource.data.estado == 'CONFIRMADA'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'actualizadoEn'])
+        && (
+          // Cliente: cancela la suya hasta 1 hora antes
+          (resource.data.clienteId == miUid()
+            && request.resource.data.estado == 'CANCELADA'
+            && resource.data.inicio > request.time + duration.value(1, 'h'))
+          // Admin: cancela cualquier reserva confirmada
+          || (esAdmin() && request.resource.data.estado == 'CANCELADA')
+          // Admin: marca atendida solo cuando ya terminó
+          || (esAdmin() && request.resource.data.estado == 'ATENDIDA' && resource.data.fin <= request.time)
+        );
+      allow delete: if false; // cancelar conserva el registro
+    }
+
+    // ---------- Ocupaciones: horas tomadas, públicas y sin datos del cliente ----------
+    match /ocupaciones/{id} {
+      allow read: if true;
+      // Se crea junto con su reserva y debe tener el mismo barbero, inicio y fin
+      allow create: if autenticado()
+        && getAfter(/databases/$(database)/documents/reservas/$(id)).data.clienteId == miUid()
+        && request.resource.data.keys().hasOnly(['barberoId', 'inicio', 'fin'])
+        && request.resource.data.barberoId == getAfter(/databases/$(database)/documents/reservas/$(id)).data.barberoId
+        && request.resource.data.inicio == getAfter(/databases/$(database)/documents/reservas/$(id)).data.inicio
+        && request.resource.data.fin == getAfter(/databases/$(database)/documents/reservas/$(id)).data.fin;
+      // Solo se borra cuando su reserva pasa a CANCELADA (libera el horario)
+      allow delete: if autenticado()
+        && getAfter(/databases/$(database)/documents/reservas/$(id)).data.estado == 'CANCELADA'
+        && (esAdmin() || get(/databases/$(database)/documents/reservas/$(id)).data.clienteId == miUid());
+      allow update: if false;
+    }
+  }
+}

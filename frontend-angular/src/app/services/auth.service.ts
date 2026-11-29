@@ -13,6 +13,10 @@ import { Usuario } from '../models/usuario.model';
 export class AuthService {
   usuarioActual = signal<Usuario | null>(null);
   cargandoAuth = signal<boolean>(true);
+  
+  
+  private avisarSesionLista!: () => void;
+  readonly sesionLista = new Promise<void>((resolver) => (this.avisarSesionLista = resolver));
 
   constructor() {
     onAuthStateChanged(auth, async (user) => {
@@ -22,6 +26,7 @@ export class AuthService {
         this.usuarioActual.set(null);
       }
       this.cargandoAuth.set(false);
+      this.avisarSesionLista();
     });
   }
 

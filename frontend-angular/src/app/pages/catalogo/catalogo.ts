@@ -1,7 +1,7 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ServicioService } from '../../services/servicio.service';
-import { Servicio } from '../../models/servicio.model';
+import { Servicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
 
 @Component({
   selector: 'app-catalogo',
@@ -47,7 +47,7 @@ import { Servicio } from '../../models/servicio.model';
             <article class="card-servicio">
               <div class="top-card">
                 <span class="tag-cat">{{ s.categoria }}</span>
-                <span class="precio">\${{ s.precio.toFixed(2) }}</span>
+                <span class="precio">{{ s.precioDesde ? 'desde ' : '' }}\${{ s.precio.toFixed(2) }}</span>
               </div>
               <h3>{{ s.nombre }}</h3>
               <p class="desc">{{ s.descripcion }}</p>
@@ -89,7 +89,7 @@ export class CatalogoComponent implements OnInit {
   servicios = signal<Servicio[]>([]);
   cargando = signal<boolean>(true);
   categoriaSeleccionada = signal<string>('Todos');
-  categorias = ['Todos', 'Cortes', 'Barba', 'Extras'];
+  categorias = ['Todos', ...CATEGORIAS_SERVICIO];
 
   serviciosFiltrados = computed(() => {
     const cat = this.categoriaSeleccionada();
