@@ -1,0 +1,86 @@
+<section class="agenda">
+  <div class="cabecera">
+    <h1>Agenda</h1>
+    <div class="selector-dia" role="group" aria-label="Elegir día">
+      <button type="button" class="btn-sm" (click)="moverDia(-1)" aria-label="Día anterior">‹</button>
+      <label class="solo-lector" for="fecha">Fecha</label>
+      <input id="fecha" type="date" [value]="dia()" (change)="elegirFecha($event)" />
+      <button type="button" class="btn-sm" (click)="moverDia(1)" aria-label="Día siguiente">›</button>
+      <button type="button" class="btn-sm" (click)="irAHoy()" [disabled]="esHoy()">Hoy</button>
+    </div>
+  </div>
+  <p class="fecha-larga">{{ textoDiaLargo() }}{{ esHoy() ? ' · hoy' : '' }}</p>
+
+  <div class="resumen">
+    <div class="dato"><span>Turnos por atender</span><strong>{{ confirmadas().length }}</strong></div>
+    <div class="dato"><span>Cobrado</span><strong>${{ cobrado().toFixed(2) }}</strong></div>
+    <div class="dato"><span>Por cobrar</span><strong>${{ porCobrar().toFixed(2) }}</strong></div>
+    <div class="dato">
+      <span>Siguiente turno</span>
+      @if (siguiente(); as s) {
+        <strong>{{ textoHora(s.inicio) }} · {{ s.clienteNombre }}</strong>
+      } @else {
+        <strong>—</strong>
+      }
+    </div>
+  </div>
+
+  <div class="filtros" role="group" aria-label="Filtrar por estado">
+    @for (f of filtros; track f.valor) {
+      <button type="button" [class.activo]="filtro() === f.valor" [attr.aria-pressed]="filtro() === f.valor"
+        (click)="filtro.set(f.valor)">{{ f.texto }}</button>
+    }
+  </div>
+
+  @if (mensajeExito()) {
+    <p class="aviso exito" role="status">{{ mensajeExito() }}</p>
+  }
+  @if (mensajeError()) {
+    <p class="aviso error" role="alert">{{ mensajeError() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="estado-vacio">Cargando turnos...</p>
+  } @else if (visibles().length === 0) {
+    <p class="estado-vacio">No hay turnos {{ filtro() === 'TODAS' ? '' : 'con ese estado ' }}para este día.</p>
+  } @else {
+    <ul class="lista">
+      @for (r of visibles(); track r.id) {
+        <li class="turno" [class.cancelada]="r.estado === 'CANCELADA'" [class.atendida]="r.estado === 'ATENDIDA'">
+          <div class="hora">
+            <strong>{{ textoHora(r.inicio) }}</strong>
+            <span>a {{ textoHora(r.fin) }}</span>
+          </div>
+
+          <div class="datos">
+            <strong class="cliente">{{ r.clienteNombre }}</strong>
+            <span>{{ r.servicioNombre }} · ${{ r.precio.toFixed(2) }}</span>
+            <a class="telefono" [href]="'tel:' + r.clienteTelefono">{{ r.clienteTelefono }}</a>
+            <span [class]="'estado ' + r.estado.toLowerCase()">{{ textoEstado(r.estado) }}</span>
+          </div>
+
+          <div class="acciones">
+            @if (confirmandoId() === r.id) {
+              <div class="confirmar" role="group" aria-label="Confirmar cancelación">
+                <span>¿Cancelar el turno de {{ r.clienteNombre }}?</span>
+                <button type="button" class="btn-peligro" [disabled]="procesandoId() === r.id" (click)="cancelar(r)">
+                  {{ procesandoId() === r.id ? 'Cancelando...' : 'Sí, cancelar' }}
+                </button>
+                <button type="button" class="btn-secundario" (click)="noCancelar()">No</button>
+              </div>
+            } @else if (r.estado === 'CONFIRMADA') {
+              @if (puedeAtender(r)) {
+                <button type="button" class="btn-principal" [disabled]="procesandoId() === r.id" (click)="marcarAtendida(r)">
+                  {{ procesandoId() === r.id ? 'Guardando...' : 'Atendido' }}
+                </button>
+              } @else {
+                <span class="nota">"Atendido" se habilita al terminar el turno.</span>
+              }
+              <button type="button" class="btn-secundario" (click)="pedirCancelar(r)">Cancelar</button>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

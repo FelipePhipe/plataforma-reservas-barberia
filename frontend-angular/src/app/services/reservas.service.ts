@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {
-  collection, doc, getDocs, query, where, writeBatch,
+  collection, doc, getDocs, query, where, writeBatch, updateDoc,
   serverTimestamp, Timestamp, DocumentData,
 } from 'firebase/firestore';
 import { collectionData } from 'rxfire/firestore';
@@ -10,7 +10,9 @@ import { Reserva } from '../models/reserva.model';
 import { Servicio } from '../models/servicio.model';
 import { Barbero } from '../models/barbero.model';
 import { Usuario } from '../models/usuario.model';
-import { Intervalo, calcularFin, claveDia, fechaGye, puedeCancelar, validarReserva } from '../utils/disponibilidad.util';
+import {
+  Intervalo, calcularFin, claveDia, fechaGye, puedeCancelar, puedeMarcarAtendida, validarReserva,
+} from '../utils/disponibilidad.util';
 
 @Injectable({ providedIn: 'root' })
 export class ReservasService {
@@ -91,6 +93,24 @@ export class ReservasService {
     return collectionData(q, { idField: 'id' }).pipe(
       map((docs) => docs.map((d) => this.aReserva(d)).sort((a, b) => b.inicio.getTime() - a.inicio.getTime())),
     );
+  }
+
+  reservasDelDia(clave: string): Observable<Reserva[]> {
+    const q = query(
+      this.reservasRef,
+      where('inicio', '>=', Timestamp.fromDate(fechaGye(clave))),
+      where('inicio', '<', Timestamp.fromDate(fechaGye(clave, 24 * 60))),
+    );
+    return collectionData(q, { idField: 'id' }).pipe(
+      map((docs) => docs.map((d) => this.aReserva(d)).sort((a, b) => a.inicio.getTime() - b.inicio.getTime())),
+    );
+  }
+
+  async marcarAtendida(reserva: Reserva): Promise<void> {
+    if (!puedeMarcarAtendida(reserva.estado, reserva.fin)) {
+      throw new Error('Solo se puede marcar atendido un turno confirmado que ya terminó.');
+    }
+    await updateDoc(doc(db, 'reservas', reserva.id!), { estado: 'ATENDIDA', actualizadoEn: serverTimestamp() });
   }
 
   async cancelarReserva(reserva: Reserva, esAdmin = false): Promise<void> {

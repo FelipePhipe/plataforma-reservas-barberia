@@ -133,7 +133,7 @@ export class AccesoComponent {
         this.irDespuesDeIngresar('/servicios');
       } else {
         const perfil = await this.authService.iniciarSesion(this.email.trim(), this.password);
-        this.irDespuesDeIngresar(perfil?.rol === 'admin' ? '/admin/servicios' : '/servicios');
+        this.irDespuesDeIngresar(perfil?.rol === 'admin' ? '/admin/agenda' : '/servicios');
       }
     } catch (err: any) {
       this.errorMsg.set(this.mensajeDeFirebase(err?.code));

@@ -20,7 +20,8 @@ import { AuthService } from './services/auth.service';
           <a routerLink="/mis-turnos" routerLinkActive="activo">Mis turnos</a>
         }
         @if (authService.usuarioActual()?.rol === 'admin') {
-          <a routerLink="/admin/servicios" routerLinkActive="activo">Administrar Servicios</a>
+          <a routerLink="/admin/agenda" routerLinkActive="activo">Agenda</a>
+          <a routerLink="/admin/servicios" routerLinkActive="activo">Servicios (admin)</a>
         }
       </nav>
       <div class="usuario-box">

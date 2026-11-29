@@ -4,6 +4,7 @@ import { AccesoComponent } from './pages/acceso/acceso';
 import { AdminServiciosComponent } from './pages/admin-servicios/admin-servicios';
 import { ReservarComponent } from './pages/reservar/reservar';
 import { MisTurnosComponent } from './pages/mis-turnos/mis-turnos';
+import { AdminAgendaComponent } from './pages/admin-agenda/admin-agenda';
 import { adminGuard } from './guards/admin.guard';
 import { authGuard } from './guards/auth.guard';
 
@@ -13,6 +14,7 @@ export const routes: Routes = [
   { path: 'reservar', component: ReservarComponent },
   { path: 'mis-turnos', component: MisTurnosComponent, canActivate: [authGuard] },
   { path: 'acceso', component: AccesoComponent },
+  { path: 'admin/agenda', component: AdminAgendaComponent, canActivate: [adminGuard] },
   { path: 'admin/servicios', component: AdminServiciosComponent, canActivate: [adminGuard] },
   { path: '**', redirectTo: 'servicios' },
 ];
