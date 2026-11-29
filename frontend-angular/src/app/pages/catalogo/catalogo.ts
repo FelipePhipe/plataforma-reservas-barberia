@@ -10,7 +10,7 @@ import { Servicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
   template: `
     <section class="hero">
       <div>
-        <span class="badge-abierto">Macas · Morona Santiago</span>
+        <span class="badge-ubicacion">Macas · Morona Santiago</span>
         <h1>F16 HOUSE BARBER</h1>
         <p>Reserva tu turno en línea con Jonathan. Sin esperar respuesta por WhatsApp y con confirmación inmediata.</p>
         <div class="datos-rapidos">
@@ -18,18 +18,19 @@ import { Servicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
           <span><strong>Domingos:</strong> 09:00 a 17:00</span>
           <span><strong>Pago:</strong> Efectivo o transferencia</span>
         </div>
-        <a class="btn-rojo" routerLink="/reservar">Reservar turno ahora</a>
+        <a class="btn-dorado" routerLink="/reservar">Reservar turno ahora</a>
       </div>
     </section>
 
     <section class="catalogo">
       <div class="header-cat">
         <h2>Servicios y Precios</h2>
-        <div class="filtros">
+        <div class="filtros" role="group" aria-label="Filtrar por categoría">
           @for (cat of categorias; track cat) {
             <button
               type="button"
               [class.activo]="categoriaSeleccionada() === cat"
+              [attr.aria-pressed]="categoriaSeleccionada() === cat"
               (click)="categoriaSeleccionada.set(cat)">
               {{ cat }}
             </button>
@@ -39,6 +40,8 @@ import { Servicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
 
       @if (cargando()) {
         <p class="estado">Cargando carta de servicios...</p>
+      } @else if (error()) {
+        <p class="estado error" role="alert">{{ error() }}</p>
       } @else if (serviciosFiltrados().length === 0) {
         <p class="estado">No hay servicios disponibles en esta categoría.</p>
       } @else {
@@ -53,7 +56,8 @@ import { Servicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
               <p class="desc">{{ s.descripcion }}</p>
               <div class="footer-card">
                 <span class="duracion">⏱ {{ s.duracionMin }} min</span>
-                <a class="btn-reservar-sm" routerLink="/reservar" [queryParams]="{ servicio: s.id }">Elegir</a>
+                <a class="btn-reservar-sm" routerLink="/reservar" [queryParams]="{ servicio: s.id }"
+                  [attr.aria-label]="'Elegir ' + s.nombre">Elegir</a>
               </div>
             </article>
           }
@@ -61,33 +65,12 @@ import { Servicio, CATEGORIAS_SERVICIO } from '../../models/servicio.model';
       }
     </section>
   `,
-  styles: [`
-    .hero { background: #16171a; color: #f3f1ec; padding: 36px 28px; border-radius: 14px; margin-bottom: 32px; }
-    .hero h1 { font-size: 2.4rem; margin: 10px 0; color: #fff; }
-    .hero p { color: #d8d5cd; max-width: 600px; margin-bottom: 16px; }
-    .badge-abierto { background: #1b7442; color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
-    .datos-rapidos { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; margin-bottom: 20px; color: #e2e8f0; }
-    .btn-rojo { display: inline-block; background: #c8102e; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-    .header-cat { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
-    .filtros { display: flex; gap: 8px; flex-wrap: wrap; }
-    .filtros button { padding: 8px 14px; border: 1.5px solid #cbd5e1; background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .filtros button.activo { background: #151515; color: #fff; border-color: #151515; }
-    .grid-servicios { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .card-servicio { border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
-    .top-card { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .tag-cat { background: #f1f5f9; color: #334155; padding: 3px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
-    .precio { font-size: 1.35rem; font-weight: 700; color: #c8102e; }
-    .card-servicio h3 { margin: 4px 0 6px; font-size: 1.15rem; }
-    .desc { color: #64748b; font-size: 0.9rem; margin-bottom: 14px; }
-    .footer-card { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #e2e8f0; padding-top: 10px; }
-    .duracion { font-size: 0.85rem; color: #475569; font-weight: 500; }
-    .btn-reservar-sm { background: #151515; color: #fff; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
-    .estado { text-align: center; padding: 32px; color: #64748b; border: 1.5px dashed #cbd5e1; border-radius: 10px; }
-  `]
+  styleUrl: './catalogo.css',
 })
 export class CatalogoComponent implements OnInit {
   servicios = signal<Servicio[]>([]);
   cargando = signal<boolean>(true);
+  error = signal<string>('');
   categoriaSeleccionada = signal<string>('Todos');
   categorias = ['Todos', ...CATEGORIAS_SERVICIO];
 
@@ -102,6 +85,8 @@ export class CatalogoComponent implements OnInit {
     try {
       const lista = await this.servicioService.obtenerServicios();
       this.servicios.set(lista);
+    } catch {
+      this.error.set('No se pudo cargar la carta de servicios. Revisa tu conexión e intenta de nuevo.');
     } finally {
       this.cargando.set(false);
     }

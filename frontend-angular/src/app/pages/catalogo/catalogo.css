@@ -1,0 +1,31 @@
+.hero { background: var(--negro); color: var(--blanco); padding: 36px 28px; border-radius: 14px; margin-bottom: 32px; border-bottom: 4px solid var(--dorado); }
+.hero h1 { font-size: clamp(2rem, 5vw, 2.6rem); margin: 10px 0; color: var(--dorado); letter-spacing: 0.03em; }
+.hero p { color: var(--plata); max-width: 600px; margin-bottom: 16px; }
+.badge-ubicacion { border: 1px solid var(--dorado); color: var(--dorado-claro); padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+.datos-rapidos { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; margin-bottom: 20px; color: var(--plata); }
+.datos-rapidos strong { color: var(--blanco); }
+.btn-dorado { display: inline-block; background: var(--dorado); color: var(--negro); padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+.btn-dorado:hover { background: var(--dorado-claro); }
+.hero :focus-visible { outline-color: var(--dorado-claro); }
+
+.header-cat { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.header-cat h2 { margin: 0; }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+.filtros button { padding: 8px 14px; border: 1.5px solid var(--borde); background: var(--blanco); color: var(--texto); border-radius: 8px; cursor: pointer; font-weight: 600; }
+.filtros button:hover { border-color: var(--negro); }
+.filtros button.activo { background: var(--negro); color: var(--dorado); border-color: var(--negro); }
+
+.grid-servicios { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card-servicio { border: 1px solid var(--borde); border-radius: var(--radio); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; background: var(--blanco); transition: border-color 0.15s; }
+.card-servicio:hover { border-color: var(--dorado-oscuro); }
+.top-card { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.tag-cat { background: var(--fondo); color: var(--texto-suave); padding: 3px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; }
+.precio { font-family: var(--fuente-titulos); font-size: 1.35rem; font-weight: 700; color: var(--dorado-oscuro); }
+.card-servicio h3 { margin: 4px 0 6px; font-size: 1.15rem; }
+.desc { color: var(--texto-suave); font-size: 0.9rem; margin: 0 0 14px; }
+.footer-card { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--borde); padding-top: 10px; }
+.duracion { font-size: 0.85rem; color: var(--texto-suave); font-weight: 500; }
+.btn-reservar-sm { background: var(--negro); color: var(--dorado); padding: 6px 14px; border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+.btn-reservar-sm:hover { color: var(--dorado-claro); }
+.estado { text-align: center; padding: 32px; color: var(--texto-suave); border: 1.5px dashed var(--borde); border-radius: var(--radio); }
+.estado.error { color: var(--error); border-color: var(--error); }
